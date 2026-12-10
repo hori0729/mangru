@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120e26">
+<title>Mangru · Duelo 1 vs 1</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/jugador.css">
+<style>
+  .qr-mini { background: #fff; padding: 14px; border-radius: 22px; width: min(72vw, 280px); }
+  .qr-mini img { width: 100%; aspect-ratio: 1; }
+  .codigo { font: 800 3rem/1 var(--titulos); letter-spacing: .12em; color: var(--faro); }
+  .o { display: flex; align-items: center; gap: .8rem; color: var(--niebla); width: 100%; }
+  .o::before, .o::after { content: ''; flex: 1; height: 1px; background: var(--linea); }
+  .marcador { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .marcador .tarjeta { padding: .6rem .8rem; }
+  .marcador .n { font-size: .85rem; color: var(--niebla); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .marcador .p { font: 800 1.6rem/1.1 var(--titulos); color: var(--faro); }
+  .marcador .yo { border-color: rgba(192,139,255,.5); }
+  .progreso { height: 6px; border-radius: 99px; background: var(--muralla-2); overflow: hidden; margin-top: .4rem; }
+  .progreso div { height: 100%; background: var(--lila); width: 0; transition: width .4s ease; }
+  .rival .progreso div { background: var(--rojo); }
+  .cuenta { font: 800 7rem/1 var(--titulos); color: var(--faro); }
+  .resultado { width: 100%; display: grid; gap: .5rem; }
+  .resultado .fila-r { display: flex; justify-content: space-between; padding: .7rem 1rem; }
+  .resultado strong { font-family: var(--titulos); color: var(--faro); }
+  .feedback { min-height: 1.5em; font-weight: 700; text-align: center; }
+</style>
+</head>
+<body>
+<header class="barra">
+  <img src="assets/isotipo.webp" alt="" width="32" height="32">
+  <strong>Duelo 1 vs 1</strong>
+  <a id="yo" class="silencio" href="./">Partida de sala</a>
+</header>
+
+<main id="app" aria-live="polite">
+  <section id="v-cargando" class="vista centro">
+    <img class="mascota chica" src="assets/mascota-chibi.webp" alt="">
+    <p class="silencio">Conectando con la torre…</p>
+  </section>
+
+  <section id="v-inicio" class="vista centro" hidden>
+    <img class="mascota chica" src="assets/pensando.webp" alt="">
+    <h1>¿Quién detecta más estafas?</h1>
+    <p class="silencio">7 mensajes, los mismos para los dos. Suma quien acierta, y más rápido, más puntos.</p>
+    <form id="f-inicio" class="tarjeta formulario">
+      <label for="alias">Tu nombre</label>
+      <input id="alias" class="campo" maxlength="20" minlength="2" required placeholder="Ej: Vigía_Pancha">
+      <button class="boton" type="submit" id="b-crear">Crear sala</button>
+      <div class="o">o</div>
+      <label for="codigo">Código de una sala</label>
+      <input id="codigo" class="campo" maxlength="4" placeholder="ABCD" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.2em">
+      <button class="boton secundario" type="button" id="b-unirse">Unirme</button>
+      <p id="e-inicio" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="v-espera" class="vista centro" hidden>
+    <h2>Que tu rival escanee este código</h2>
+    <div class="qr-mini"><img id="qr" alt="Código QR de la sala"></div>
+    <p class="silencio">o que escriba el código de sala</p>
+    <p id="codigo-g" class="codigo"></p>
+    <p class="silencio">Esperando rival…</p>
+  </section>
+
+  <section id="v-cuenta" class="vista centro" hidden>
+    <p id="vs" class="silencio"></p>
+    <p id="cuenta" class="cuenta">3</p>
+  </section>
+
+  <section id="v-juego" class="vista" hidden>
+    <div class="marcador">
+      <div class="tarjeta yo"><div class="n" id="m-yo"></div><div class="p" id="p-yo">0</div><div class="progreso"><div id="b-yo"></div></div></div>
+      <div class="tarjeta rival"><div class="n" id="m-rival"></div><div class="p" id="p-rival">0</div><div class="progreso"><div id="b-rival"></div></div></div>
+    </div>
+    <p id="paso" class="silencio"></p>
+    <div id="mensaje"></div>
+    <div id="botones" class="botones-voto">
+      <button class="voto estafa" data-estafa="true" type="button"></button>
+      <button class="voto real" data-estafa="false" type="button"></button>
+    </div>
+    <p id="feedback" class="feedback"></p>
+  </section>
+
+  <section id="v-fin" class="vista centro" hidden>
+    <img id="img-fin" class="mascota" src="assets/home-sentada.webp" alt="">
+    <h1 id="t-fin"></h1>
+    <p id="d-fin" class="silencio"></p>
+    <div class="resultado" id="tabla"></div>
+    <a class="boton" href="duelo.html">Otro duelo</a>
+  </section>
+</main>
+<script type="module" src="js/duelo.js"></script>
+</body>
+</html>
