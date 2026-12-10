@@ -45,7 +45,7 @@ create table public.juego (
   ronda       int not null default 1,
   mensaje_id  bigint references public.mensajes(id) on delete set null,
   termina     timestamptz,
-  umbral      real not null default 0.90,
+  umbral      real not null default 0.88,
   actualizado timestamptz not null default now()
 );
 insert into public.juego (id, fase, ronda, mensaje_id, termina) values (1, 'lobby', 1, null, null);
