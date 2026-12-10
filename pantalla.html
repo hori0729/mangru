@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mangru · Proyector</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/pantalla.css">
+</head>
+<body>
+<header class="cabecera">
+  <img src="assets/isotipo.webp" alt="" width="52" height="52">
+  <h1>Mangru 망루 <span>Phishing Royale</span></h1>
+  <span class="pastilla" id="pastilla"></span>
+  <span id="conectados" class="conectados"></span>
+</header>
+
+<main>
+  <!-- Lobby -->
+  <section id="v-lobby" class="lobby" hidden>
+    <div class="entrar">
+      <h2>Saca tu celular y entra a jugar</h2>
+      <p class="silencio grande">¿Reconoces una estafa cuando la ves? La vigía te va a poner a prueba.</p>
+      <div class="qr tarjeta"><img id="qr" alt="Código QR para entrar al juego" width="420" height="420"></div>
+      <p class="url" id="url"></p>
+    </div>
+    <div class="torre">
+      <img class="mascota heroe" src="assets/home-heroe.webp" alt="La vigía Mangru en su torre">
+      <p class="contador"><strong id="n-jugadores">0</strong> en la sala</p>
+      <ul id="nombres" class="nombres"></ul>
+    </div>
+  </section>
+
+  <!-- Votar / revelar -->
+  <section id="v-juego" class="juego" hidden>
+    <div class="escenario">
+      <div class="linea-sup">
+        <h2 id="ronda-t"></h2>
+        <span id="reloj" class="reloj-g"></span>
+      </div>
+      <div id="mensaje" class="mensaje-g"></div>
+      <div class="barra-votos" aria-live="polite">
+        <div class="lado estafa-c"><span>Estafa</span><strong id="n-estafa">0</strong></div>
+        <div class="pista"><div id="b-estafa" class="relleno-estafa"></div><div id="b-real" class="relleno-real"></div></div>
+        <div class="lado real-c"><strong id="n-real">0</strong><span>Real</span></div>
+      </div>
+      <div id="veredicto" class="veredicto" hidden></div>
+    </div>
+    <aside class="ranking tarjeta">
+      <h3>Ranking</h3>
+      <ol id="ranking"></ol>
+      <img id="mascota-juego" class="mascota lateral" src="assets/pensando.webp" alt="">
+    </aside>
+  </section>
+
+  <!-- Escribir -->
+  <section id="v-escribir" class="escribir" hidden>
+    <div>
+      <h2>Ronda 2: ustedes son los estafadores</h2>
+      <p class="silencio grande">Escriban en su celular un mensaje falso que parezca real. La vigía compara cada uno por significado con las estafas que conoce: si se parece un <strong id="umbral-t">90 %</strong> o más, lo caza.</p>
+      <div class="cifras">
+        <div class="tarjeta cifra"><strong id="n-enviadas">0</strong><span>estafas en juego</span></div>
+        <div class="tarjeta cifra"><strong id="n-cazadas" class="estafa-c">0</strong><span>cazadas por la vigía</span></div>
+        <div class="tarjeta cifra"><strong id="reloj-e" class="faro">0</strong><span>segundos</span></div>
+      </div>
+    </div>
+    <div class="feed">
+      <img id="mascota-e" class="mascota" src="assets/pensando.webp" alt="">
+      <ul id="cazadas" class="cazadas"></ul>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section id="v-final" class="final" hidden>
+    <h2>Los mejores vigías de la noche</h2>
+    <div class="podio" id="podio"></div>
+    <div class="final-pie">
+      <img class="mascota" src="assets/home-sentada.webp" alt="La vigía celebrando">
+      <div id="mejor" class="tarjeta mejor"></div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="js/pantalla.js"></script>
+</body>
+</html>
