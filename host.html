@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mangru · Anfitrión</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/estilo.css">
+<style>
+  body { padding: 0 16px 40px; }
+  .envoltura { max-width: 760px; margin: 0 auto; display: grid; gap: 1rem; }
+  header { display: flex; align-items: center; gap: .7rem; padding: 16px 0 4px; }
+  header img { width: 40px; }
+  header h1 { font-size: 1.5rem; }
+  .bloque { padding: 1rem; display: grid; gap: .8rem; }
+  .bloque h2 { font-size: 1.15rem; }
+  .fila { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .fila .boton { flex: 1 1 10rem; }
+  .estado { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .6rem; }
+  .estado div { padding: .6rem .8rem; border-radius: 12px; background: rgba(18,14,38,.5); }
+  .estado span { display: block; font-size: .8rem; color: var(--niebla); }
+  .estado strong { font-family: var(--titulos); font-size: 1.3rem; }
+  .cola { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; max-height: 16rem; overflow: auto; }
+  .cola li { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: .5rem; padding: .45rem .6rem; border-radius: 10px; background: rgba(18,14,38,.45); font-size: .92rem; }
+  .cola li.actual { outline: 2px solid var(--faro); }
+  .cola li.hecho { opacity: .45; }
+  .cola .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .log { font-size: .9rem; color: var(--niebla); min-height: 1.3em; }
+  .log.error { color: var(--rojo); }
+  input[type=range] { width: 100%; accent-color: var(--lila); }
+  .peligro { background: linear-gradient(135deg, #ff9db0, #d94a6a); }
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header><img src="assets/isotipo.webp" alt=""><h1>Panel del anfitrión</h1><span class="pastilla" id="pastilla"></span></header>
+
+  <section id="sin-clave" class="tarjeta bloque" hidden>
+    <h2>Falta la clave</h2>
+    <p class="silencio">Abre esta página como <code>host.html?clave=tu-clave</code>. Si es la primera vez, esa clave queda registrada como la del anfitrión.</p>
+  </section>
+
+  <section id="registrar" class="tarjeta bloque" hidden>
+    <h2>Registrar clave</h2>
+    <p class="silencio">Esta clave no coincide con la guardada, o todavía no hay ninguna. Si el juego es nuevo, regístrala.</p>
+    <button class="boton" id="b-registrar">Registrar esta clave</button>
+  </section>
+
+  <main id="panel" hidden class="envoltura">
+    <section class="tarjeta bloque">
+      <div class="estado">
+        <div><span>Fase</span><strong id="s-fase">—</strong></div>
+        <div><span>Ronda</span><strong id="s-ronda">—</strong></div>
+        <div><span>Reloj</span><strong id="s-reloj">—</strong></div>
+        <div><span>Jugadores</span><strong id="s-jugadores">0</strong></div>
+        <div><span>Votos</span><strong id="s-votos">0</strong></div>
+      </div>
+      <label class="fila" style="color:var(--texto)"><input type="checkbox" id="auto" checked> Revelar solo al acabar el reloj</label>
+      <p id="log" class="log" role="status"></p>
+    </section>
+
+    <section class="tarjeta bloque">
+      <h2>Juego</h2>
+      <div class="fila">
+        <button class="boton" id="b-siguiente">Siguiente mensaje</button>
+        <button class="boton secundario" id="b-revelar">Revelar</button>
+      </div>
+      <div class="fila">
+        <button class="boton secundario" id="b-escribir">Abrir escritura (90 s)</button>
+        <button class="boton secundario" id="b-ronda2">Empezar ronda 2</button>
+        <button class="boton secundario" id="b-final">Final</button>
+      </div>
+      <h2 id="cola-t">Cola</h2>
+      <ol id="cola" class="cola"></ol>
+    </section>
+
+    <section class="tarjeta bloque">
+      <h2>Detector (pgvector)</h2>
+      <div class="fila">
+        <button class="boton secundario" id="b-sembrar">Sembrar embeddings</button>
+        <span id="modelo" class="silencio"></span>
+      </div>
+      <label for="umbral">Umbral para cazar: <strong id="umbral-v">0,90</strong></label>
+      <input type="range" id="umbral" min="0.70" max="0.99" step="0.01" value="0.90">
+      <label for="prueba">Probar un mensaje</label>
+      <textarea id="prueba" class="campo" placeholder="Escribe una estafa para ver qué tan parecida es a las conocidas"></textarea>
+      <button class="boton secundario" id="b-probar">Probar</button>
+      <p id="r-prueba" class="log"></p>
+    </section>
+
+    <section class="tarjeta bloque">
+      <h2>Reiniciar</h2>
+      <div class="fila">
+        <button class="boton peligro" id="b-reiniciar">Reiniciar partida</button>
+        <button class="boton secundario" id="b-reiniciar-todo">Reiniciar y borrar jugadores</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>
