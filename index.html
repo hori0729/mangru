@@ -1,5 +1,97 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mangru · Phishing Royale</title><link rel="icon" href="favicon.svg">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#120e26;color:#f1ecff;font-family:system-ui;text-align:center}img{width:220px}</style>
-</head><body><main><img src="assets/home-heroe.webp" alt="La vigía Mangru"><h1>Mangru · Phishing Royale</h1><p>Próximamente</p></main></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120e26">
+<title>Mangru · Phishing Royale</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/jugador.css">
+</head>
+<body>
+<header class="barra">
+  <img src="assets/isotipo.webp" alt="" width="32" height="32">
+  <strong>Phishing Royale</strong>
+  <span id="yo" class="silencio"></span>
+</header>
+
+<main id="app" aria-live="polite">
+  <section id="v-cargando" class="vista centro">
+    <img class="mascota chica" src="assets/mascota-chibi.webp" alt="">
+    <p class="silencio">Conectando con la torre…</p>
+  </section>
+
+  <section id="v-alias" class="vista centro" hidden>
+    <img class="mascota" src="assets/home-heroe.webp" alt="La vigía Mangru en su torre">
+    <h1>¿Estafa o real?</h1>
+    <p class="silencio">Vota desde tu celular y descubre cuántos mensajes falsos reconoces.</p>
+    <form id="f-alias" class="tarjeta formulario">
+      <label for="alias">Tu nombre en el ranking</label>
+      <input id="alias" class="campo" maxlength="20" minlength="2" required autocomplete="nickname" placeholder="Ej: Vigía_Pancha">
+      <button class="boton" type="submit">Entrar al juego</button>
+      <p id="e-alias" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="v-lobby" class="vista centro" hidden>
+    <img class="mascota" src="assets/mascota-chibi.webp" alt="">
+    <h1>Esperando a la vigía…</h1>
+    <p class="silencio">Mira la pantalla grande. El juego empieza en cualquier momento.</p>
+  </section>
+
+  <section id="v-votar" class="vista" hidden>
+    <div class="cabeza-voto">
+      <span id="ronda-voto" class="silencio"></span>
+      <span class="reloj" id="reloj-voto"></span>
+    </div>
+    <div id="mensaje-voto"></div>
+    <div id="botones-voto" class="botones-voto">
+      <button class="voto estafa" data-estafa="true" type="button"></button>
+      <button class="voto real" data-estafa="false" type="button"></button>
+    </div>
+    <p id="estado-voto" class="silencio centro-t"></p>
+  </section>
+
+  <section id="v-revelar" class="vista centro" hidden>
+    <img id="img-revelar" class="mascota chica" src="assets/pensando.webp" alt="">
+    <h1 id="t-revelar"></h1>
+    <p id="d-revelar" class="silencio"></p>
+    <div id="mensaje-revelar"></div>
+  </section>
+
+  <section id="v-escribir" class="vista" hidden>
+    <div class="cabeza-voto">
+      <h2>Tú eres el estafador</h2>
+      <span class="reloj" id="reloj-escribir"></span>
+    </div>
+    <p class="silencio">Escribe un mensaje falso que parezca real. Si se parece demasiado a una estafa conocida, la vigía lo caza.</p>
+    <form id="f-estafa" class="tarjeta formulario">
+      <label for="remitente">Remitente inventado</label>
+      <input id="remitente" class="campo" maxlength="40" placeholder="Ej: MiPanaderia" required>
+      <label for="texto">Mensaje</label>
+      <textarea id="texto" class="campo" maxlength="280" required placeholder="Hola, te escribimos de…"></textarea>
+      <div class="pie-form"><span id="cuenta" class="silencio">0/280</span><span id="modelo" class="silencio"></span></div>
+      <button id="b-estafa" class="boton" type="submit"></button>
+      <p id="e-estafa" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="v-resultado" class="vista centro" hidden>
+    <img id="img-resultado" class="mascota" src="assets/pensando.webp" alt="">
+    <h1 id="t-resultado"></h1>
+    <p id="d-resultado" class="silencio"></p>
+    <button id="b-otra" class="boton secundario" type="button" hidden>Escribir otra</button>
+  </section>
+
+  <section id="v-final" class="vista centro" hidden>
+    <img class="mascota" src="assets/mascota-frente.webp" alt="">
+    <p class="silencio">Terminaste en el puesto</p>
+    <p id="puesto" class="puesto"></p>
+    <p id="d-final" class="silencio"></p>
+  </section>
+</main>
+
+<script type="module" src="js/jugador.js"></script>
+</body>
+</html>
