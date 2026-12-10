@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --noche: #120e26;
+  --muralla: #1c1638;
+  --muralla-2: #241c47;
+  --lila: #c08bff;
+  --morado: #8b3fe6;
+  --brote: #3ee6a8;
+  --faro: #ffcf6b;
+  --rojo: #ff7b96;
+  --texto: #f1ecff;
+  --niebla: #b9a6e0;
+  --linea: rgba(192, 139, 255, .16);
+  --radio: 18px;
+  --titulos: 'Bricolage Grotesque', system-ui, sans-serif;
+  --cuerpo: 'Instrument Sans', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100dvh;
+  background-color: var(--noche);
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10%, rgba(139, 63, 230, .35), transparent 70%),
+    radial-gradient(rgba(192, 139, 255, .14) 1px, transparent 1.4px);
+  background-size: 100% 100%, 22px 22px;
+  background-attachment: fixed;
+  color: var(--texto);
+  font-family: var(--cuerpo);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--titulos); line-height: 1.08; margin: 0; letter-spacing: -.01em; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--faro); outline-offset: 3px; border-radius: 6px; }
+
+.tarjeta {
+  background: linear-gradient(180deg, var(--muralla-2), var(--muralla));
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+/* ───── Botones ───── */
+.boton {
+  appearance: none; border: 0; cursor: pointer;
+  font: 600 1rem/1 var(--cuerpo); color: #fff;
+  padding: .95rem 1.4rem; border-radius: 14px;
+  background: linear-gradient(135deg, var(--lila), var(--morado));
+  box-shadow: 0 8px 24px -10px rgba(139, 63, 230, .8), inset 0 1px 0 rgba(255,255,255,.25);
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  transition: transform .12s ease, filter .12s ease;
+}
+.boton:hover { filter: brightness(1.08); }
+.boton:active { transform: scale(.97); }
+.boton:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
+.boton.secundario { background: var(--muralla-2); border: 1px solid var(--linea); box-shadow: none; color: var(--texto); }
+.boton svg { width: 1.2em; height: 1.2em; flex: none; }
+
+.campo {
+  width: 100%; font: 500 1.05rem var(--cuerpo); color: var(--texto);
+  background: rgba(18, 14, 38, .7); border: 1px solid var(--linea); border-radius: 12px;
+  padding: .85rem 1rem;
+}
+.campo:focus { outline: none; border-color: var(--lila); box-shadow: 0 0 0 3px rgba(192, 139, 255, .25); }
+textarea.campo { resize: none; min-height: 8.5rem; line-height: 1.45; }
+label { display: block; font-weight: 600; font-size: .92rem; color: var(--niebla); margin: 0 0 .4rem; }
+
+.pastilla {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .38rem .8rem; border-radius: 999px;
+  border: 1px solid rgba(62, 230, 168, .35); background: rgba(62, 230, 168, .08);
+  color: var(--brote); font-weight: 600; font-size: .85rem; white-space: nowrap;
+}
+.pastilla svg { width: 1em; height: 1em; }
+
+/* ───── Burbuja de mensaje ───── */
+.burbuja {
+  position: relative;
+  background: #2c2356;
+  border: 1px solid var(--linea);
+  border-radius: 22px 22px 22px 6px;
+  padding: 1rem 1.15rem;
+  overflow-wrap: anywhere;
+}
+.burbuja .de { display: flex; align-items: center; gap: .5rem; color: var(--niebla); font-size: .85rem; font-weight: 600; margin-bottom: .35rem; }
+.burbuja .de svg { width: 1.1em; height: 1.1em; }
+.burbuja .texto { font-size: 1.12rem; line-height: 1.42; }
+.burbuja.correo { border-radius: 14px; background: #241f45; }
+.burbuja.whatsapp { border-radius: 22px 22px 6px 22px; }
+
+/* Haz de luz que recorre el borde (solo el mensaje actual del proyector) */
+@property --angulo { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.haz { position: relative; isolation: isolate; }
+.haz::before {
+  content: ''; position: absolute; inset: -2px; border-radius: inherit; z-index: -1;
+  padding: 2px;
+  background: conic-gradient(from var(--angulo), transparent 0 70%, var(--faro) 80%, var(--lila) 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: barrido 4.5s linear infinite;
+}
+@keyframes barrido { to { --angulo: 360deg; } }
+
+/* ───── Utilidades ───── */
+.mascota { filter: drop-shadow(0 18px 40px rgba(139, 63, 230, .45)); }
+.silencio { color: var(--niebla); }
+.estafa-c { color: var(--rojo); }
+.real-c { color: var(--brote); }
+
+.aparece { animation: aparece .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes aparece { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+
+.sin-conexion {
+  position: fixed; inset: auto 1rem 1rem auto; z-index: 50;
+  display: flex; align-items: center; gap: .8rem; padding: .6rem 1rem .6rem .6rem;
+  background: var(--muralla-2); border: 1px solid rgba(255, 123, 150, .4); border-radius: 16px;
+}
+.sin-conexion img { width: 56px; }
+.sin-conexion strong { display: block; color: var(--rojo); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}

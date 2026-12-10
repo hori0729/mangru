@@ -243,3 +243,7 @@ grant execute on function public.cazar(extensions.vector), public.enviar_estafa(
 
 -- ───────────── Realtime ─────────────
 alter publication supabase_realtime add table public.juego, public.votos, public.mensajes, public.jugadores;
+
+-- Reloj del servidor para sincronizar cuentas regresivas en los celulares.
+create or replace function public.ahora() returns timestamptz language sql stable as $$ select now() $$;
+grant execute on function public.ahora() to anon, authenticated;
