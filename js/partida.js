@@ -209,4 +209,12 @@ function fin() {
   $('#d-fin').textContent = pos === 1 ? 'Eres quien mejor detecta estafas.' : `Ganó ${r[0].alias}. Revisa remitentes y enlaces antes de confiar.`;
 }
 
+$('#b-retar').addEventListener('click', async () => {
+  const yoR = ranking().find((j) => j.jugador === yo);
+  const texto = `Saqué ${yoR?.puntos ?? 0} puntos detectando estafas en Mangru. ¿Me ganas?`;
+  const url = new URL('./', location.href).href;
+  if (navigator.share) { try { await navigator.share({ title: 'Mangru · Phishing Royale', text: texto, url }); return; } catch {} }
+  location.href = `https://wa.me/?text=${encodeURIComponent(texto + ' ' + url)}`;
+});
+
 iniciar();
