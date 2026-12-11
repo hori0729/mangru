@@ -12,7 +12,7 @@ const VISTAS = ['lobby', 'juego', 'escribir', 'final'];
 const mostrar = (v) => VISTAS.forEach((n) => { $(`#v-${n}`).hidden = n !== v; });
 
 $('#pastilla').innerHTML = `${icono.vector}<span>Search embeddings · pgvector</span>`;
-const urlJugador = new URL('./', location.href).href;
+const urlJugador = new URL('sala.html', location.href).href;
 $('#url').textContent = urlJugador.replace(/^https?:\/\//, '').replace(/\/$/, '');
 $('#qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=0&data=${encodeURIComponent(urlJugador)}`;
 

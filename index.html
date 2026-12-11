@@ -8,6 +8,31 @@
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="css/estilo.css">
 <link rel="stylesheet" href="css/jugador.css">
+<style>
+  .qr-mini { background: #fff; padding: 14px; border-radius: 22px; width: min(66vw, 260px); }
+  .qr-mini img { width: 100%; aspect-ratio: 1; }
+  .codigo { font: 800 2.6rem/1 var(--titulos); letter-spacing: .14em; color: var(--faro); }
+  .o { display: flex; align-items: center; gap: .8rem; color: var(--niebla); width: 100%; }
+  .o::before, .o::after { content: ''; flex: 1; height: 1px; background: var(--linea); }
+  .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+  .chips li { padding: .35rem .8rem; border-radius: 99px; background: var(--muralla-2); border: 1px solid var(--linea); font-weight: 600; font-size: .95rem; }
+  .chips li.admin { border-color: var(--faro); color: var(--faro); }
+  .boton.grande { width: 100%; padding: 1.15rem; font-size: 1.15rem; }
+  .marcador { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .7rem 1rem; }
+  .marcador .p { font: 800 1.7rem/1 var(--titulos); color: var(--faro); }
+  .marcador .pos { font-weight: 700; color: var(--lila); }
+  .progreso { height: 6px; border-radius: 99px; background: var(--muralla-2); overflow: hidden; }
+  .progreso div { height: 100%; background: var(--lila); width: 0; transition: width .4s ease; }
+  .cuenta { font: 800 7rem/1 var(--titulos); color: var(--faro); }
+  .ranking-f { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: .45rem; text-align: left; }
+  .ranking-f li { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: .5rem; align-items: center; padding: .7rem 1rem; border-radius: 14px; background: var(--muralla-2); border: 1px solid var(--linea); }
+  .ranking-f li.yo { border-color: var(--lila); }
+  .ranking-f .n { font: 800 1.1rem var(--titulos); color: var(--lila); }
+  .ranking-f .p { font: 800 1.1rem var(--titulos); color: var(--faro); }
+  .ranking-f small { display: block; color: var(--niebla); font-size: .8rem; }
+  .feedback { min-height: 1.5em; font-weight: 700; text-align: center; font-size: 1.1rem; }
+  .pie-link { font-size: .9rem; color: var(--niebla); }
+</style>
 </head>
 <body>
 <header class="barra">
@@ -22,78 +47,70 @@
     <p class="silencio">Conectando con la torre…</p>
   </section>
 
-  <section id="v-alias" class="vista centro" hidden>
-    <img class="mascota" src="assets/home-heroe.webp" alt="La vigía Mangru en su torre">
+  <section id="v-inicio" class="vista centro" hidden>
+    <img class="mascota chica" src="assets/home-heroe.webp" alt="La vigía Mangru">
     <h1>¿Estafa o real?</h1>
-    <p class="silencio">Vota desde tu celular y descubre cuántos mensajes falsos reconoces.</p>
-    <form id="f-alias" class="tarjeta formulario">
-      <label for="alias">Tu nombre en el ranking</label>
-      <input id="alias" class="campo" maxlength="20" minlength="2" required autocomplete="nickname" placeholder="Ej: Vigía_Pancha">
-      <button class="boton" type="submit">Entrar al juego</button>
-      <p id="e-alias" class="error" role="alert"></p>
+    <p class="silencio" id="sub-inicio">Crea una partida, comparte tu QR y descubran quién reconoce más estafas.</p>
+    <form id="f-inicio" class="tarjeta formulario">
+      <label for="alias">Tu nombre</label>
+      <input id="alias" class="campo" maxlength="20" minlength="2" required autocomplete="nickname" placeholder="Ej: Pancha">
+      <button class="boton grande" type="submit" id="b-principal">Crear partida</button>
+      <div class="o" id="separador">o</div>
+      <div id="bloque-unirse">
+        <label for="codigo">¿Te pasaron un código?</label>
+        <input id="codigo" class="campo" maxlength="4" placeholder="ABCD" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.2em">
+        <button class="boton secundario" type="button" id="b-unirse" style="width:100%;margin-top:.55rem">Unirme</button>
+      </div>
+      <p id="e-inicio" class="error" role="alert"></p>
     </form>
-    <a class="boton secundario" href="duelo.html">Duelo 1 vs 1 con alguien</a>
   </section>
 
   <section id="v-lobby" class="vista centro" hidden>
-    <img class="mascota" src="assets/mascota-chibi.webp" alt="">
-    <h1>Esperando a la vigía…</h1>
-    <p class="silencio">Mira la pantalla grande. El juego empieza en cualquier momento.</p>
-    <a class="boton secundario" href="duelo.html">Mientras tanto: duelo 1 vs 1</a>
+    <div id="lobby-admin" class="vista centro" hidden>
+      <h2>Que escaneen tu QR</h2>
+      <div class="qr-mini"><img id="qr" alt="Código QR de tu partida"></div>
+      <p class="silencio">o que entren con el código</p>
+      <p id="codigo-g" class="codigo"></p>
+    </div>
+    <div id="lobby-jugador" class="vista centro" hidden>
+      <img class="mascota chica" src="assets/mascota-chibi.webp" alt="">
+      <h2>¡Estás dentro!</h2>
+      <p class="silencio" id="espera-admin"></p>
+    </div>
+    <p><strong id="n-jugadores">1</strong> <span class="silencio">en la partida</span></p>
+    <ul id="chips" class="chips"></ul>
+    <button id="b-empezar" class="boton grande" type="button" hidden>Empezar partida</button>
   </section>
 
-  <section id="v-votar" class="vista" hidden>
-    <div class="cabeza-voto">
-      <span id="ronda-voto" class="silencio"></span>
-      <span class="reloj" id="reloj-voto"></span>
+  <section id="v-cuenta" class="vista centro" hidden>
+    <p class="silencio">Prepárate</p>
+    <p id="cuenta" class="cuenta">3</p>
+  </section>
+
+  <section id="v-juego" class="vista" hidden>
+    <div class="tarjeta marcador">
+      <div><div class="silencio" id="paso"></div><div class="pos" id="pos"></div></div>
+      <div class="p" id="p-yo">0</div>
     </div>
-    <div id="mensaje-voto"></div>
-    <div id="botones-voto" class="botones-voto">
+    <div class="progreso"><div id="barra"></div></div>
+    <div id="mensaje"></div>
+    <div id="botones" class="botones-voto">
       <button class="voto estafa" data-estafa="true" type="button"></button>
       <button class="voto real" data-estafa="false" type="button"></button>
     </div>
-    <p id="estado-voto" class="silencio centro-t"></p>
+    <p id="feedback" class="feedback"></p>
   </section>
 
-  <section id="v-revelar" class="vista centro" hidden>
-    <img id="img-revelar" class="mascota chica" src="assets/pensando.webp" alt="">
-    <h1 id="t-revelar"></h1>
-    <p id="d-revelar" class="silencio"></p>
-    <div id="mensaje-revelar"></div>
+  <section id="v-fin" class="vista centro" hidden>
+    <img id="img-fin" class="mascota chica" src="assets/home-sentada.webp" alt="">
+    <h1 id="t-fin"></h1>
+    <p id="d-fin" class="silencio"></p>
+    <ol id="ranking" class="ranking-f"></ol>
+    <a class="boton" href="./">Nueva partida</a>
   </section>
 
-  <section id="v-escribir" class="vista" hidden>
-    <div class="cabeza-voto">
-      <h2>Tú eres el estafador</h2>
-      <span class="reloj" id="reloj-escribir"></span>
-    </div>
-    <p class="silencio">Escribe un mensaje falso que parezca real. Si se parece demasiado a una estafa conocida, la vigía lo caza.</p>
-    <form id="f-estafa" class="tarjeta formulario">
-      <label for="remitente">Remitente inventado</label>
-      <input id="remitente" class="campo" maxlength="40" placeholder="Ej: MiPanaderia" required>
-      <label for="texto">Mensaje</label>
-      <textarea id="texto" class="campo" maxlength="280" required placeholder="Hola, te escribimos de…"></textarea>
-      <div class="pie-form"><span id="cuenta" class="silencio">0/280</span><span id="modelo" class="silencio"></span></div>
-      <button id="b-estafa" class="boton" type="submit"></button>
-      <p id="e-estafa" class="error" role="alert"></p>
-    </form>
-  </section>
-
-  <section id="v-resultado" class="vista centro" hidden>
-    <img id="img-resultado" class="mascota" src="assets/pensando.webp" alt="">
-    <h1 id="t-resultado"></h1>
-    <p id="d-resultado" class="silencio"></p>
-    <button id="b-otra" class="boton secundario" type="button" hidden>Escribir otra</button>
-  </section>
-
-  <section id="v-final" class="vista centro" hidden>
-    <img class="mascota" src="assets/mascota-frente.webp" alt="">
-    <p class="silencio">Terminaste en el puesto</p>
-    <p id="puesto" class="puesto"></p>
-    <p id="d-final" class="silencio"></p>
-  </section>
+  <p class="pie-link centro-t"><a href="pantalla.html" style="color:inherit">Modo proyector para eventos</a></p>
 </main>
-
-<script type="module" src="js/jugador.js"></script>
+<script type="module" src="js/partida.js"></script>
 </body>
 </html>
