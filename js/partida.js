@@ -26,8 +26,9 @@ const ranking = () => jugadores.map((j) => ({ ...j, puntos: puntos(j.jugador) })
 const soyAdmin = () => partida?.admin === yo;
 
 async function iniciar() {
+  mostrar('inicio');
   try { yo = (await sesion()).user.id; } catch (e) {
-    console.error(e); $('#v-cargando p').textContent = 'No pudimos conectar. Recarga la página.'; return;
+    console.error(e); $('#e-inicio').textContent = 'Conectando… si tarda, recarga la página.'; return;
   }
   sincronizarReloj();
   try { $('#alias').value = localStorage.getItem(LLAVE_ALIAS) || ''; } catch {}
