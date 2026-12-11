@@ -44,6 +44,43 @@
   .sms-texto { font-size: 1.05rem; line-height: 1.35; }
   @keyframes latido { 50% { transform: scale(1.06); } }
   @media (prefers-reduced-motion: reduce) { .gancho-pastilla { animation: none; } }
+  /* Efectos inspirados en 21st.dev, en CSS puro */
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .aurora i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .32; animation: deriva 18s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1) { background: var(--morado); top: -25vmax; left: -15vmax; }
+  .aurora i:nth-child(2) { background: var(--rojo); bottom: -30vmax; right: -20vmax; opacity: .18; animation-duration: 22s; }
+  .aurora i:nth-child(3) { background: var(--brote); top: 30%; left: 55%; width: 35vmax; height: 35vmax; opacity: .12; animation-duration: 26s; }
+  @keyframes deriva { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+  .gancho span { background-size: 200% auto; animation: fluye 4s linear infinite; background-image: linear-gradient(90deg, var(--rojo), var(--faro), var(--lila), var(--rojo)); }
+  @keyframes fluye { to { background-position: 200% center; } }
+  .ticker { width: 100vw; max-width: 560px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+  .ticker-pista { display: flex; gap: .6rem; width: max-content; animation: desfila 28s linear infinite; }
+  .ticker span { padding: .3rem .8rem; border-radius: 99px; border: 1px solid var(--linea); background: rgba(36,28,71,.6); color: var(--niebla); font-size: .85rem; white-space: nowrap; }
+  .ticker span::before { content: '⚠ '; color: var(--rojo); }
+  @keyframes desfila { to { transform: translateX(-50%); } }
+  .sms-gancho { transform: rotate(-1.5deg); }
+  .sms-de { display: flex; justify-content: space-between; }
+  .sms-ahora { color: var(--niebla); font-weight: 500; }
+  .sms-texto { min-height: 4.1em; }
+  .cursor-t { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -2px; background: var(--faro); animation: parpadeo 1s steps(1) infinite; }
+  @keyframes parpadeo { 50% { opacity: 0; } }
+  .sms-texto .link { color: var(--rojo); text-decoration: underline; text-underline-offset: 3px; }
+  .flota { animation: flota 4.5s ease-in-out infinite; }
+  @keyframes flota { 50% { transform: translateY(-10px) rotate(1deg); } }
+  .brillo { position: relative; overflow: hidden; }
+  .brillo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-100%); animation: barrido 2.8s ease-in-out infinite; }
+  @keyframes barrido { 60%, 100% { transform: translateX(100%); } }
+  #v-inicio > * { animation: entra .6s cubic-bezier(.2,.8,.2,1) both; }
+  #v-inicio > *:nth-child(2) { animation-delay: .08s; } #v-inicio > *:nth-child(3) { animation-delay: .16s; }
+  #v-inicio > *:nth-child(4) { animation-delay: .24s; } #v-inicio > *:nth-child(5) { animation-delay: .32s; }
+  #v-inicio > *:nth-child(n+6) { animation-delay: .4s; }
+  @keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+  .confeti { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px; z-index: 50; pointer-events: none; animation: cae linear forwards; }
+  @keyframes cae { to { transform: translateY(110vh) rotate(720deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .aurora i, .gancho span, .ticker-pista, .cursor-t, .flota, .brillo::after, #v-inicio > *, .confeti { animation: none !important; }
+    .confeti { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -53,6 +90,7 @@
   <span id="yo" class="silencio"></span>
 </header>
 
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <main id="app" aria-live="polite">
   <section id="v-cargando" class="vista centro">
     <img class="mascota chica" src="assets/mascota-chibi.webp" alt="">
@@ -62,16 +100,20 @@
   <section id="v-inicio" class="vista centro" hidden>
     <p class="gancho-pastilla">El 80% cae en al menos una</p>
     <h1 class="gancho">¿Caerías en<br><span>esta estafa?</span></h1>
-    <div class="sms-gancho" role="img" aria-label="Ejemplo de SMS de estafa: multa de autopista impaga">
-      <div class="sms-de">AUTOPISTA-CL</div>
-      <div class="sms-texto">Registra una multa impaga de $12.480. Evita el cobro judicial pagando hoy: autopista-pagos.cl</div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-pista">
+      <span>Hola mamá, este es mi número nuevo</span><span>Tu paquete está retenido</span><span>Tu cuenta fue bloqueada</span><span>Multa de autopista impaga</span><span>Ganaste un premio</span><span>Clave dinámica por vencer</span>
+      <span>Hola mamá, este es mi número nuevo</span><span>Tu paquete está retenido</span><span>Tu cuenta fue bloqueada</span><span>Multa de autopista impaga</span><span>Ganaste un premio</span><span>Clave dinámica por vencer</span>
+    </div></div>
+    <div class="sms-gancho haz" role="img" aria-label="Ejemplos de mensajes de estafa típicos en Chile">
+      <div class="sms-de"><span id="sms-de">AUTOPISTA-CL</span><span class="sms-ahora">ahora</span></div>
+      <div class="sms-texto"><span id="sms-texto">Registra una multa impaga de $12.480. Evita el cobro judicial pagando hoy: autopista-pagos.cl</span><span class="cursor-t"></span></div>
     </div>
-    <img class="mascota chica" src="assets/home-heroe.webp" alt="La vigía Mangru" style="max-height:140px">
+    <img class="mascota chica flota" src="assets/home-heroe.webp" alt="La vigía Mangru" style="max-height:140px">
     <p class="silencio" id="sub-inicio">Crea una partida, comparte tu QR y descubran quién detecta más estafas.</p>
     <form id="f-inicio" class="tarjeta formulario">
       <label for="alias">Tu nombre</label>
       <input id="alias" class="campo" maxlength="20" minlength="2" required autocomplete="nickname" placeholder="Ej: Pancha">
-      <button class="boton grande" type="submit" id="b-principal">Crear partida</button>
+      <button class="boton grande brillo" type="submit" id="b-principal">Crear partida</button>
       <div class="o" id="separador">o</div>
       <div id="bloque-unirse">
         <label for="codigo">¿Te pasaron un código?</label>

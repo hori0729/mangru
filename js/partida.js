@@ -207,6 +207,7 @@ function fin() {
   }
   $('#img-fin').src = pos === 1 ? 'assets/home-sentada.webp' : 'assets/mascota-frente.webp';
   $('#t-fin').textContent = pos === 1 ? '¡Ganaste!' : `Quedaste #${pos}`;
+  if (pos === 1 && !fin.celebrado) { fin.celebrado = true; confeti(); }
   $('#d-fin').textContent = pos === 1 ? 'Eres quien mejor detecta estafas.' : `Ganó ${r[0].alias}. Revisa remitentes y enlaces antes de confiar.`;
 }
 
@@ -217,5 +218,41 @@ $('#b-retar').addEventListener('click', async () => {
   if (navigator.share) { try { await navigator.share({ title: 'Mangru · Phishing Royale', text: texto, url }); return; } catch {} }
   location.href = `https://wa.me/?text=${encodeURIComponent(texto + ' ' + url)}`;
 });
+
+// Portada: el SMS se "escribe" solo y rota entre estafas típicas
+const SMS_DEMO = [
+  ['AUTOPISTA-CL', 'Registra una multa impaga de $12.480. Evita el cobro judicial pagando hoy: ', 'autopista-pagos.cl'],
+  ['+56 9 4432 1187', 'Hola mamá, se me cayó el celular y este es mi número nuevo. ¿Me puedes transferir? Te explico después ', ''],
+  ['CORREOS-ENVIOS', 'Tu paquete está retenido por dirección incompleta. Actualiza tus datos en 24 h: ', 'envios-cl.info'],
+  ['BancoSeguro', 'Tu clave dinámica vence hoy. Reactívala aquí para no perder acceso: ', 'bancoseguro-app.co'],
+];
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let i = 0;
+  const escribir = async () => {
+    if ($('#v-inicio').hidden) return setTimeout(escribir, 3000);
+    const [de, txt, link] = SMS_DEMO[i++ % SMS_DEMO.length];
+    $('#sms-de').textContent = de;
+    const el = $('#sms-texto');
+    for (let n = 0; n <= txt.length; n += 2) { el.textContent = txt.slice(0, n); await new Promise((r) => setTimeout(r, 22)); }
+    el.innerHTML = `${esc(txt)}<span class="link">${esc(link)}</span>`;
+    setTimeout(escribir, 2600);
+  };
+  setTimeout(escribir, 1800);
+}
+
+function confeti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colores = ['#c08bff', '#3ee6a8', '#ffcf6b', '#ff7b96', '#8b3fe6'];
+  for (let k = 0; k < 90; k++) {
+    const c = document.createElement('i');
+    c.className = 'confeti';
+    c.style.left = `${Math.random() * 100}vw`;
+    c.style.background = colores[k % colores.length];
+    c.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+    c.style.animationDelay = `${Math.random() * .6}s`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
 
 iniciar();
