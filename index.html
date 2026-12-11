@@ -48,7 +48,7 @@
   .retrato::before { content: ''; position: absolute; inset: 12% 6% 18%; border-radius: 50%; z-index: -1;
     background: radial-gradient(circle, rgba(192,139,255,.55), rgba(139,63,230,.25) 45%, transparent 70%); filter: blur(18px); }
   .retrato img { display: block; width: 100%; height: auto; aspect-ratio: 900 / 1057;
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); mask-image: linear-gradient(to bottom, #000 62%, transparent 96%);
+    -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 44%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 52% at 50% 44%, #000 62%, transparent 100%);
     filter: drop-shadow(0 10px 30px rgba(139,63,230,.45)); }
   /* Efectos inspirados en 21st.dev, en CSS puro */
   .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
