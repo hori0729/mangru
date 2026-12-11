@@ -62,7 +62,7 @@
   <section id="v-inicio" class="vista centro" hidden>
     <p class="gancho-pastilla">El 80% cae en al menos una</p>
     <h1 class="gancho">¿Caerías en<br><span>esta estafa?</span></h1>
-    <div class="sms-gancho">
+    <div class="sms-gancho" role="img" aria-label="Ejemplo de SMS de estafa: multa de autopista impaga">
       <div class="sms-de">AUTOPISTA-CL</div>
       <div class="sms-texto">Registra una multa impaga de $12.480. Evita el cobro judicial pagando hoy: autopista-pagos.cl</div>
     </div>
@@ -102,7 +102,7 @@
 
   <section id="v-cuenta" class="vista centro" hidden>
     <p class="silencio">Prepárate</p>
-    <p id="cuenta" class="cuenta">3</p>
+    <p id="cuenta" class="cuenta" aria-live="assertive">3</p>
   </section>
 
   <section id="v-juego" class="vista" hidden>
@@ -116,7 +116,7 @@
       <button class="voto estafa" data-estafa="true" type="button"></button>
       <button class="voto real" data-estafa="false" type="button"></button>
     </div>
-    <p id="feedback" class="feedback"></p>
+    <p id="feedback" class="feedback" role="status" aria-live="assertive"></p>
   </section>
 
   <section id="v-fin" class="vista centro" hidden>

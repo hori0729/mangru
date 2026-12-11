@@ -127,3 +127,17 @@ label { display: block; font-weight: 600; font-size: .92rem; color: var(--niebla
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
+
+/* Pasada de accesibilidad y UX (Vercel Web Design Guidelines · UI/UX Pro Max · AccessLint) */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--faro); outline-offset: 3px; border-radius: 12px;
+}
+:where(a, button, [role="button"], label[for]) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+.boton, .voto { min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.boton { transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+.boton:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 8px 28px rgba(139, 63, 230, .35); }
+.boton:active:not(:disabled) { transform: scale(.97); }
+.campo { font-size: max(16px, 1rem); } /* evita el zoom automático en iOS */
+.pie-link a, a.pie-link { display: inline-block; padding: .7rem .4rem; min-height: 44px; }
+::selection { background: var(--morado); color: #fff; }
