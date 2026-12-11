@@ -143,10 +143,10 @@ function lobby() {
     `<li class="${j.jugador === partida.admin ? 'admin' : ''}">${esc(j.alias)}${j.jugador === yo ? ' (tú)' : ''}</li>`).join('');
 }
 
-$('#b-empezar').addEventListener('click', async (e) => {
-  e.currentTarget.disabled = true;
+$('#b-empezar').addEventListener('click', async () => {
+  const b = $('#b-empezar'); b.disabled = true;
   const { error } = await sb.rpc('empezar_partida', { codigo: partida.codigo });
-  e.currentTarget.disabled = false;
+  b.disabled = false;
   if (error) { alert(error.message); return; }
   refrescar();
 });

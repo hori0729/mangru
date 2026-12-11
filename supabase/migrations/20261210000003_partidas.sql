@@ -71,7 +71,7 @@ begin
   end if;
   insert into partida_jugadores (codigo, jugador, alias)
   values (upper(unirse_partida.codigo), auth.uid(), left(trim(unirse_partida.alias), 20))
-  on conflict (codigo, jugador) do update set alias = excluded.alias;
+  on conflict on constraint partida_jugadores_pkey do update set alias = excluded.alias;
 end $$;
 
 create or replace function public.empezar_partida(codigo text)
