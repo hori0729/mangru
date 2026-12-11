@@ -68,8 +68,8 @@
   .flota { animation: flota 4.5s ease-in-out infinite; }
   @keyframes flota { 50% { transform: translateY(-10px) rotate(1deg); } }
   .brillo { position: relative; overflow: hidden; }
-  .brillo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-100%); animation: barrido 2.8s ease-in-out infinite; }
-  @keyframes barrido { 60%, 100% { transform: translateX(100%); } }
+  .brillo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-100%); animation: destello 2.8s ease-in-out infinite; }
+  @keyframes destello { 60%, 100% { transform: translateX(100%); } }
   #v-inicio > * { animation: entra .6s cubic-bezier(.2,.8,.2,1) both; }
   #v-inicio > *:nth-child(2) { animation-delay: .08s; } #v-inicio > *:nth-child(3) { animation-delay: .16s; }
   #v-inicio > *:nth-child(4) { animation-delay: .24s; } #v-inicio > *:nth-child(5) { animation-delay: .32s; }
